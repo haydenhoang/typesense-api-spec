@@ -2579,6 +2579,33 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/PersonalizationModel"
+  /personalization/models/{modelId}:
+    get:
+      tags:
+        - personalization
+      summary: Retrieve a personalization model
+      description: Retrieve a specific personalization model by its ID.
+      operationId: retrievePersonalizationModel
+      parameters:
+        - name: modelId
+          in: path
+          description: The ID of the personalization model to retrieve
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Personalization model fetched
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PersonalizationModel"
+        '404':
+          description: Personalization model not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponse"
 
 components:
   schemas:

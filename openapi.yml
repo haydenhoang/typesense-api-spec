@@ -1550,6 +1550,40 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /health_with_rusage:
+    get:
+      tags:
+        - health
+      summary: Checks if the server is ready and has enough resources.
+      description: >
+        Like `/health`, but also reports whether disk or memory use is over the configured limits,
+        and can fail when CPU use or pending writes are over the given thresholds.
+        Accepts the bootstrap API key or the key set with `--health-rusage-api-key`.
+      operationId: healthWithResourceUsage
+      parameters:
+        - name: cpu_threshold
+          in: query
+          description: Report unhealthy when the CPU's active use (percent) is at or above this value.
+          schema:
+            type: number
+        - name: pending_write_batches_threshold
+          in: query
+          description: Report unhealthy when more write batches than this are queued.
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The server is ready for requests.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthWithResourceUsageStatus"
+        '503':
+          description: The server is not ready, or a threshold was exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthWithResourceUsageStatus"
   /operations/schema_changes:
     get:
       tags:
@@ -3082,6 +3116,18 @@ components:
       properties:
         ok:
           type: boolean
+    HealthWithResourceUsageStatus:
+      type: object
+      required:
+        - ok
+      properties:
+        ok:
+          type: boolean
+        resource_error:
+          type: string
+          description: >
+            Present when disk or memory use is over its configured maximum percentage.
+          enum: [OUT_OF_DISK, OUT_OF_MEMORY]
     SchemaChangeStatus:
       type: object
       properties:

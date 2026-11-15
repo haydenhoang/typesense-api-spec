@@ -2606,6 +2606,32 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiResponse"
+    delete:
+      tags:
+        - personalization
+      summary: Delete a personalization model
+      description: Delete a personalization model by its ID.
+      operationId: deletePersonalizationModel
+      parameters:
+        - name: modelId
+          in: path
+          description: The ID of the personalization model to delete
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The deleted personalization model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PersonalizationModel"
+        '404':
+          description: Personalization model not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponse"
 
 components:
   schemas:

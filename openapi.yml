@@ -344,6 +344,13 @@ paths:
               filter_by:
                 type: string
                 example: "num_employees:>100 && country: [USA, UK]"
+              dirty_values:
+                $ref: "#/components/schemas/DirtyValues"
+              validate_field_names:
+                type: boolean
+                description: >
+                  Controls whether Typesense should validate if the fields in `filter_by` exist in the schema.
+                  Default: true.
       responses:
         '200':
           description:

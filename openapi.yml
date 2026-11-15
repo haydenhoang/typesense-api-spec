@@ -1633,6 +1633,12 @@ paths:
       summary: Print debugging information
       description: Print debugging information
       operationId: debug
+      parameters:
+        - name: log_inflight_queries
+          in: query
+          description: Also write the search queries currently running to the server log.
+          schema:
+            type: boolean
       responses:
         '200':
           description: Debugging information

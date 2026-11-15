@@ -1011,6 +1011,14 @@ paths:
               exclude_fields:
                 description: List of fields from the document to exclude in the search result
                 type: string
+              batch_size:
+                description: "Number of documents read and streamed at a time. Default: 100."
+                type: integer
+              validate_field_names:
+                description: >
+                  Controls whether Typesense should validate if the fields in `filter_by` exist in the schema.
+                  Default: true.
+                type: boolean
 
       responses:
         '200':

@@ -1584,6 +1584,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthWithResourceUsageStatus"
+  /status:
+    get:
+      tags:
+        - operations
+      summary: Get the node's Raft status.
+      description: Returns this node's Raft state, committed log index and number of queued writes.
+      operationId: getStatus
+      responses:
+        '200':
+          description: The node's status
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - state
+                  - committed_index
+                  - queued_writes
+                properties:
+                  state:
+                    type: string
+                    description: >
+                      The node's Raft state, such as `LEADER` or `FOLLOWER`.
+                      `NOT_READY` while the node is still starting, for example while loading a snapshot.
+                    example: LEADER
+                  committed_index:
+                    type: integer
+                    format: int64
+                  queued_writes:
+                    type: integer
+                    format: int64
   /operations/schema_changes:
     get:
       tags:

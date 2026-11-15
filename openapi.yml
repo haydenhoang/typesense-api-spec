@@ -896,6 +896,18 @@ paths:
           required: true
           schema:
             type: string
+        - name: limit
+          in: query
+          description: Maximum number of items to return. 0 or omitted returns all of them.
+          schema:
+            type: integer
+            minimum: 0
+        - name: offset
+          in: query
+          description: Number of items to skip. Must be less than the number of items in the set.
+          schema:
+            type: integer
+            minimum: 0
       responses:
         "200":
           description: List of curation items

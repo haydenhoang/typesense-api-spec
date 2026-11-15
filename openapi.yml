@@ -2564,6 +2564,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiResponse"
+    get:
+      tags:
+        - personalization
+      summary: List all personalization models
+      description: Retrieve all personalization models.
+      operationId: retrieveAllPersonalizationModels
+      responses:
+        '200':
+          description: List of all personalization models
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PersonalizationModel"
 
 components:
   schemas:

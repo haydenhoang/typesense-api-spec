@@ -84,6 +84,8 @@ tags:
     externalDocs:
       description: Find out more
       url: https://typesense.org/docs/29.0/api/natural-language-search.html
+  - name: personalization
+    description: Manage personalization models
 
 paths:
   /collections:
@@ -2507,6 +2509,61 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApiResponse'
+  /personalization/models:
+    post:
+      tags:
+        - personalization
+      summary: Create a personalization model
+      description: >
+        Upload a personalization model as a .tar.gz archive containing `recommendation_model.onnx`,
+        `user_model.onnx`, `item_model.onnx`, `vocab.txt` and `prompts.json`.
+      operationId: createPersonalizationModel
+      parameters:
+        - name: name
+          in: query
+          required: true
+          description: >
+            The model name, `ts/tyrec-1` for a recommendation model or `ts/tyrec-2` for a search model.
+          schema:
+            type: string
+          example: ts/tyrec-1
+        - name: type
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/PersonalizationModelType"
+        - name: id
+          in: query
+          description: An explicit ID for the model, otherwise one is generated.
+          schema:
+            type: string
+      requestBody:
+        description: The model archive
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      responses:
+        '201':
+          description: Personalization model successfully created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PersonalizationModel"
+        '400':
+          description: Bad request, see error message for details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponse"
+        '409':
+          description: A model with this ID already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponse"
 
 components:
   schemas:
@@ -4730,6 +4787,29 @@ components:
             id:
               type: string
               description: An explicit id for the model, otherwise the API will return a response with an auto-generated conversation model id.
+    PersonalizationModelType:
+      type: string
+      enum: [recommendation, search]
+    PersonalizationModel:
+      type: object
+      required:
+        - id
+        - name
+        - type
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          example: ts/tyrec-1
+        type:
+          $ref: "#/components/schemas/PersonalizationModelType"
+        collection:
+          type: string
+          description: Collection the model is associated with, when one was set on update.
+        num_dim:
+          type: integer
+          description: Number of dimensions of the embeddings the model produces.
     StemmingDictionary:
       type: object
       required:

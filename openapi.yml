@@ -2239,6 +2239,33 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiResponse"
+    delete:
+      tags:
+        - stemming
+      summary: Delete a stemming dictionary
+      description: >
+        Delete a stemming dictionary. Deleting a dictionary that doesn't exist also succeeds.
+      operationId: deleteStemmingDictionary
+      parameters:
+        - name: dictionaryId
+          in: path
+          description: The ID of the dictionary to delete
+          required: true
+          schema:
+            type: string
+          example: irregular-plurals
+      responses:
+        '200':
+          description: The ID of the deleted dictionary
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                properties:
+                  id:
+                    type: string
 
   /stemming/dictionaries/import:
     post:

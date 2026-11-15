@@ -418,6 +418,23 @@ paths:
               truncate:
                 description: When true, removes all documents from the collection while preserving the collection and its schema.
                 type: boolean
+              return_doc:
+                type: boolean
+                description: Return the deleted documents in a `documents` array.
+              return_id:
+                type: boolean
+                description: Return the IDs of the deleted documents in an `ids` array.
+              validate_field_names:
+                type: boolean
+                description: >
+                  Controls whether Typesense should validate if the fields in `filter_by` exist in the schema.
+                  Default: true.
+              top_k_by:
+                type: string
+                description: >
+                  `field:k`. Instead of filtering, keep the k documents with the highest values of the
+                  numerical field and delete the rest. `filter_by` is ignored, and the response is `{"ok": true}`.
+                example: "points:1000"
       responses:
         '200':
           description: Documents successfully deleted
@@ -430,6 +447,16 @@ paths:
                 properties:
                   num_deleted:
                     type: integer
+                  documents:
+                    type: array
+                    description: The deleted documents, when `return_doc` is true.
+                    items:
+                      type: object
+                  ids:
+                    type: array
+                    description: The IDs of the deleted documents, when `return_id` is true.
+                    items:
+                      type: string
         '404':
           description: Collection not found
           content:

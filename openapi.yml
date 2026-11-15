@@ -1714,6 +1714,7 @@ paths:
         Enable logging of requests that take over a defined threshold of time.
         Default is `-1` which disables slow request logging.
         Slow requests are logged to the primary log file, with the prefix SLOW REQUEST.
+        The other properties change the matching server options at runtime. Send any of them, alone or together.
       operationId: toggleSlowRequestLog
       requestBody:
         content:
@@ -1723,8 +1724,31 @@ paths:
               properties:
                 log-slow-requests-time-ms:
                   type: integer
-              required:
-                - log-slow-requests-time-ms
+                log-slow-searches-time-ms:
+                  type: integer
+                  description: When 0 or more, searches that take longer than this many milliseconds are logged.
+                enable-search-logging:
+                  type: boolean
+                  description: Enable search logging.
+                healthy-read-lag:
+                  type: integer
+                  minimum: 1
+                  description: Reads are rejected if the updates lag behind this threshold.
+                healthy-write-lag:
+                  type: integer
+                  minimum: 1
+                  description: Writes are rejected if the updates lag behind this threshold.
+                cache-num-entries:
+                  type: integer
+                  minimum: 1
+                  description: Number of entries in the search cache.
+                embedding-cache-num-entries:
+                  type: integer
+                  minimum: 1
+                  description: Number of entries in the embedding cache.
+                skip-writes:
+                  type: boolean
+                  description: Skip all writes except config changes.
               example: |
                 {"log-slow-requests-time-ms": 2000}
       responses:

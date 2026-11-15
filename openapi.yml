@@ -2632,6 +2632,63 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiResponse"
+    put:
+      tags:
+        - personalization
+      summary: Update a personalization model
+      description: >
+        Update a personalization model's details, its archive, or both.
+        Query params that are empty or omitted keep their current values.
+      operationId: updatePersonalizationModel
+      parameters:
+        - name: modelId
+          in: path
+          description: The ID of the personalization model to update
+          required: true
+          schema:
+            type: string
+        - name: name
+          in: query
+          description: >
+            The model name, `ts/tyrec-1` for a recommendation model or `ts/tyrec-2` for a search model.
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            $ref: "#/components/schemas/PersonalizationModelType"
+        - name: collection
+          in: query
+          description: Collection to associate the model with.
+          schema:
+            type: string
+      requestBody:
+        description: >
+          A new model archive, with the same files as on create. Leave the body empty to keep the current model files.
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      responses:
+        '200':
+          description: The updated personalization model
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PersonalizationModel"
+        '400':
+          description: Bad request, see error message for details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponse"
+        '404':
+          description: Personalization model not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponse"
 
 components:
   schemas:

@@ -4638,6 +4638,17 @@ components:
               type: string
             analytics_tag:
               type: string
+            filter_by:
+              type: string
+              description: The search's filter_by, recorded with a query event.
+            timestamp:
+              type: integer
+              format: int64
+              description: >
+                When a query event happened, in microseconds since the Unix epoch. Default: when the server receives it.
+            query:
+              type: string
+              description: The search query that led to a click, conversion or visit event.
     AnalyticsEventsResponse:
       type: object
       required:
